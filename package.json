@@ -1,0 +1,16 @@
+{
+  "name": "app-itonami-cloud-itonami-isic-9499-osdk",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=22.18 <25"
+  },
+  "scripts": {
+    "osdk:parity": "node osdk/parity.mts",
+    "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json"
+  },
+  "devDependencies": {
+    "@osdk/maker": "0.94.0"
+  }
+}

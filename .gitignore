@@ -4,3 +4,7 @@
 # bot profile run state stays on the host
 /hermes/profiles/*/workspace/
 __pycache__/
+
+# OSDK (Kanji #655 dual-maintenance): pnpm install output and compiled IR
+node_modules/
+osdk/ontology.json
