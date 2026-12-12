@@ -4,13 +4,30 @@
   "type": "module",
   "packageManager": "pnpm@10.17.1",
   "engines": {
-    "node": ">=22.18 <25"
+    "node": ">=24"
   },
   "scripts": {
     "osdk:parity": "node osdk/parity.mts",
-    "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json"
+    "osdk:compile": "maker -i osdk/ontology.mts -o osdk/ontology.json",
+    "osdk:build-sdk": "tsc --module NodeNext --target ES2024 --strict --skipLibCheck --declaration --outDir osdk/sdk/dist osdk/sdk/index.ts",
+    "osdk:generate-sdk": "node osdk/generate-sdk.mts && pnpm run osdk:build-sdk",
+    "osdk:verify-sdk": "node osdk/generate-sdk.mts --verify",
+    "osdk:cli": "pnpm run osdk:build-sdk && node osdk/cli.mts",
+    "osdk:test": "pnpm run osdk:build-sdk && node --test osdk/runtime.test.mts",
+    "typecheck": "pnpm run osdk:build-sdk && tsc --noEmit",
+    "hygiene": "node scripts/check-hygiene.mts",
+    "test:hermes": "python3 -m unittest discover -s hermes/profiles/iryo-taima-advocacy/scripts -p 'test_*.py'",
+    "build": "pnpm --dir app run build",
+    "test": "pnpm --dir app run test",
+    "check": "pnpm run hygiene && pnpm run osdk:parity && pnpm run osdk:compile && pnpm run osdk:verify-sdk && pnpm run typecheck && pnpm run osdk:cli validate && pnpm run osdk:test && pnpm --dir app run test && pnpm run test:hermes"
   },
   "devDependencies": {
-    "@osdk/maker": "0.94.0"
+    "@osdk/api": "2.95.0",
+    "@osdk/client": "2.95.0",
+    "@osdk/generator": "2.95.0",
+    "@osdk/generator-converters.ontologyir": "2.95.0",
+    "@osdk/maker": "0.94.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
   }
 }

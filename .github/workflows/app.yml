@@ -1,18 +1,46 @@
 name: app
 on:
   pull_request:
-    paths: ["app/**", "blueprint.edn", "physics.edn", "docs/samples/**"]
+    paths:
+      - "app/**"
+      - "osdk/**"
+      - "scripts/**"
+      - "hermes/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.json"
+      - ".github/workflows/**"
+      - "blueprint.edn"
+      - "physics.edn"
+      - "docs/samples/**"
   push:
     branches: [main]
-    paths: ["app/**", "blueprint.edn", "physics.edn", "docs/samples/**"]
+    paths:
+      - "app/**"
+      - "osdk/**"
+      - "scripts/**"
+      - "hermes/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "tsconfig.json"
+      - ".github/workflows/**"
+      - "blueprint.edn"
+      - "physics.edn"
+      - "docs/samples/**"
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: npm ci
-        working-directory: app
-      - run: npm test
-        working-directory: app
+        with:
+          node-version: "24"
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run check

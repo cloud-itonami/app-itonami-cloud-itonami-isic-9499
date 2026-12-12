@@ -1,9 +1,8 @@
 name: OSDK parity (dual mode)
 
-# Kanji #655 Wave 1: the .edn files stay canonical; osdk/ mirrors them.
-# Fails on any drift between a tracked EDN data file and its .osdk.mts module.
-# Hosted tooling, not a Native gate, build, packaging or runtime path; nothing
-# native reads osdk/, and this is not a required check.
+# Full Palantir Foundry OSDK + lossless EDN <-> .osdk.mts parity gate.
+# Fails on any drift between tracked EDN files, .osdk.mts modules,
+# ontology.json, generated osdk/sdk/**, sdk-manifest.json, or repo hygiene.
 
 on:
   push:
@@ -16,7 +15,7 @@ permissions:
 
 jobs:
   parity:
-    name: osdk-parity (EDN <-> .osdk.mts)
+    name: osdk-parity (EDN <-> .osdk.mts + Full OSDK)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -24,11 +23,21 @@ jobs:
       - uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '24'
+          node-version: "24"
           cache: pnpm
-      - name: EDN <-> .osdk.mts lossless parity
-        run: pnpm osdk:parity
-      - name: Install @osdk/maker
+      - name: Install workspace dependencies
         run: pnpm install --frozen-lockfile
+      - name: Repository hygiene gate
+        run: pnpm run hygiene
+      - name: EDN <-> .osdk.mts lossless parity
+        run: pnpm run osdk:parity
       - name: Compile ontology.mts with @osdk/maker
-        run: pnpm osdk:compile
+        run: pnpm run osdk:compile
+      - name: Verify deterministic OSDK SDK and manifest
+        run: pnpm run osdk:verify-sdk
+      - name: Strict TypeScript check
+        run: pnpm run typecheck
+      - name: Validate OSDK CLI
+        run: pnpm run osdk:cli validate
+      - name: Run OSDK runtime conformance tests
+        run: pnpm run osdk:test

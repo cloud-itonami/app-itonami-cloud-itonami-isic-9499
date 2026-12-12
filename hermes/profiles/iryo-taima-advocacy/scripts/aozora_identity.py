@@ -7,7 +7,7 @@ Steps (network-awai/app-kotoba-cloud docs/agent-identity.md §1, §8):
   3. POST /v1/agents/did-key/session -> kind-agent session cookie
   4. POST /v1/biscuit/token {"resource": "aozora://repo/<did>",
      "permissions": ["repo:post"]} -> Biscuit (15 min; no tenantId)
-Steps 1-4 run in scripts/aozora_agent.mjs, vendored byte-for-byte from
+Steps 1-4 run in scripts/aozora_agent.mts, vendored byte-for-byte from
 app-kotoba-cloud (VENDOR below; the digest is checked before every use).
 The Biscuit then goes to pds.aozora.app createRecord (aozora_post.py).
 
@@ -37,7 +37,7 @@ sys.path.insert(0, HERE)
 
 from review_store import load_config  # noqa: E402
 
-SCRIPT = os.path.join(HERE, "aozora_agent.mjs")
+SCRIPT = os.path.join(HERE, "aozora_agent.mts")
 VENDOR = {
     "repo": "network-awai/app-kotoba-cloud",
     "path": "scripts/agent-identity/aozora-agent.mjs",
@@ -52,7 +52,7 @@ DEFAULTS = {
     "audience": "did:web:pds.aozora.app",
 }
 SEED_ENV = "AOZORA_AGENT_SEED_B64URL"
-NODE_CANDIDATES = ("/opt/homebrew/bin/node", "/usr/local/bin/node")
+NODE_CANDIDATES = ("/opt/homebrew/opt/node@24/bin/node", "/opt/homebrew/bin/node", "/usr/local/bin/node")
 CODE_RE = re.compile(r'"error"\s*:\s*"([A-Za-z0-9_.:-]{1,80})"')
 
 

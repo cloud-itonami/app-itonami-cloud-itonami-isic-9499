@@ -371,3 +371,38 @@ export const modifyPhysicsCasesItem = defineModifyObjectAction({
   apiName: "modify-physics-cases-item",
   displayName: "Modify Physics :cases Item",
 });
+
+// ── Governance & Policy Decision Ledger (ADR-2608130100 / ADR-0093) ───
+export const objGovernanceDecisionReceipt = defineObject({
+  apiName: "GovernanceDecisionReceipt",
+  displayName: "Governance Decision Receipt",
+  pluralDisplayName: "Governance Decision Receipts",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "decision",
+  properties: {
+    receiptId: string,
+    artifactId: string,
+    profileId: string,
+    actorKind: string,
+    capability: string,
+    decision: string,
+    egressPermitted: boolean,
+    credentialCardRef: string,
+    policyRef: string,
+    recordedAt: string,
+  },
+});
+
+export const link10 = defineLink({
+  apiName: "artifact-to-governance-decision-receipt-10",
+  one: { object: ednArtifactIndex, metadata: { apiName: "itemsGovernanceDecisionReceipt" } },
+  toMany: { object: objGovernanceDecisionReceipt, metadata: { apiName: "sourceArtifact" } },
+  manyForeignKeyProperty: "artifactId",
+});
+
+export const recordGovernanceDecisionReceipt = defineCreateObjectAction({
+  objectType: objGovernanceDecisionReceipt,
+  apiName: "record-governance-decision-receipt",
+  displayName: "Record Governance Decision Receipt",
+  primaryKeyOption: "userInput",
+});
