@@ -29,7 +29,7 @@ storage throws.
 
 ## Where its data comes from
 
-`node scripts/build.mjs` reads the repository name from `itonami.source`
+`node scripts/build.mts` reads the repository name from `itonami.source`
 in `package.json`, plus `blueprint.edn`, `physics.edn` (when present)
 and `docs/samples/operator-console.html` (when present) next to `app/`,
 pins each source by SHA-256 digest in `dist/release.json`, and writes the
@@ -37,7 +37,7 @@ page's `dist/data.js`. The app carries no second, hand-written copy of the
 data. The build refuses to run when `package.json` or
 `src-tauri/tauri.conf.json` disagree with the derived identity, or when the
 blueprint id does not match the repository name; re-run
-`node scripts/scaffold.mjs` in that case.
+`node scripts/scaffold.mts` in that case.
 
 ## Consent and network
 
@@ -49,13 +49,13 @@ consent logic and no remote fallback.
 
 ## Build and test
 
-- `npm ci`
-- `npm run build`: static build into `app/dist/`.
-- `npm test`: builds, then runs `node --test test/*.test.mjs`.
-- `npm run build:desktop`: static build, then a Tauri desktop build.
-- `npm run build:android`: via `sh scripts/android-apk.sh` (needs the
+- `pnpm install --frozen-lockfile`
+- `pnpm run build`: static build into `app/dist/`.
+- `pnpm test`: builds, then runs `node --test test/*.test.mts`.
+- `pnpm run build:desktop`: static build, then a Tauri desktop build.
+- `pnpm run build:android`: via `node scripts/android-apk.mts` (needs the
   Android SDK + NDK 27, JDK 21, and the `aarch64-linux-android` Rust target).
-- `node scripts/scaffold.mjs <repo-root> [--repo <name>] [--no-icons]`:
+- `node scripts/scaffold.mts <repo-root> [--repo <name>] [--no-icons]`:
   stamp this template into a series repository and rewrite its identity
   files from the repository name and its `blueprint.edn`. The name comes
   from `--repo`, else from the last path segment of the git remote

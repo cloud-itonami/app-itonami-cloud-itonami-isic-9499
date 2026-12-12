@@ -1,0 +1,165 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.isic-9499",
+  "ontologyApiName": "isic-9499",
+  "ontologyDisplayName": "ISIC-9499 Membership Organizations Ontology",
+  "ontologySha256": "28df0aecadb372b12abfe36c7fb75f8419661778ebb16a0100d97b0be38f2e4e",
+  "sdkTreeSha256": "285442af8d9ca930d63aa8e53a738cac2e77b546114d378ba564d0153d95a71e",
+  "fileCount": 38,
+  "objectTypeCount": 11,
+  "linkTypeCount": 20,
+  "actionTypeCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d5ede2f9eb82af0a1d51ec258a571dfec797236f3ebe155e32e008b3f05cbd4f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ca4fe7dcff847e117a7e75757abf4401d1c3ea0f66f774c2642e7599c0a126e3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "28d8e2c3b23a54c287fdfb2d016a3bed3eeffae2b6b99e447cb4c27ffc25c74d"
+    },
+    {
+      "path": "sdk/ontology/actions/createBlueprintRecord.ts",
+      "sha256": "07edb5021bfe1545801d06636df97b0b8299148aae9c02c5a6f58e877c263faf"
+    },
+    {
+      "path": "sdk/ontology/actions/createIryoTaimaAdvocacyItonamiCapabilitiesItem.ts",
+      "sha256": "2c2d11c996640b7484a35ed21ba358590f3046dcca25f43aa2c284101edc3ef5"
+    },
+    {
+      "path": "sdk/ontology/actions/createIryoTaimaAdvocacyItonamiRecord.ts",
+      "sha256": "89ab56a2840f8d15fb202016fe42529a20d2f0553a6682e2a26e2ff8f45e1705"
+    },
+    {
+      "path": "sdk/ontology/actions/createIryoTaimaAdvocacyYakuwariRecord.ts",
+      "sha256": "2fb86ecadcb263a7eb264e010ee3a491d74aff2992db2332175d7cd2b7b215d6"
+    },
+    {
+      "path": "sdk/ontology/actions/createIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem.ts",
+      "sha256": "1129a606780f156da309c4ad420c5a24de4597e27590d5537cc20685287b12f3"
+    },
+    {
+      "path": "sdk/ontology/actions/createIryoTaimaAdvocacyYakuwariYakuwariRunnersItem.ts",
+      "sha256": "ca611b557de6a23c7cf8943edff934104488973674bb164f38c23e0f4f64aad6"
+    },
+    {
+      "path": "sdk/ontology/actions/createKotobaAppRecord.ts",
+      "sha256": "84a37cf043e1b5fa9debf648f11a825b26065422b9b469ddbddf8f01c7db4f75"
+    },
+    {
+      "path": "sdk/ontology/actions/createPhysicsCasesItem.ts",
+      "sha256": "f26d721568670420aa08c114ccee5c433524765b3311a14bff37434a1b1a507b"
+    },
+    {
+      "path": "sdk/ontology/actions/createPhysicsRecord.ts",
+      "sha256": "7bf71191f7c508e8bbfb420fe1648c3516dd325b3fb6ab8a5e1214c0a72796fc"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyBlueprintRecord.ts",
+      "sha256": "a404eeb0b81488ca6f6b300c7bb3b5c437ca530abf7fc3379f5a7d364ff9fd59"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyIryoTaimaAdvocacyItonamiCapabilitiesItem.ts",
+      "sha256": "ee7a4503a74fba86fb3ff61e267a4594932868db92dd589d9bf748c22202b156"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyIryoTaimaAdvocacyItonamiRecord.ts",
+      "sha256": "8c85b299cfb36d4707802b813e33226b5c6c38c71eb26a5a329830d650308862"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyIryoTaimaAdvocacyYakuwariRecord.ts",
+      "sha256": "4cba48177faaa39f34af3e29751d997a0f9a71d245e96e0ac8d6cc8c44e59ba5"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem.ts",
+      "sha256": "b2eca77738bb9fe9aaf675aaa578f57c6026adc58cd4eafb0a75c6c763aa029c"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyIryoTaimaAdvocacyYakuwariYakuwariRunnersItem.ts",
+      "sha256": "b75e0690ef2a265c5b6af38ac7be4674750b878e662ac18eb54130a99162adce"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyKotobaAppRecord.ts",
+      "sha256": "c076a47f121cd339c61ee0e7998cab2af1e12876aae4b7dd840920fdf8f77cb8"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyPhysicsCasesItem.ts",
+      "sha256": "add4519423e20c12a08f3da7b1bb1dd1765368767da0a65fcff7c3d10836e500"
+    },
+    {
+      "path": "sdk/ontology/actions/modifyPhysicsRecord.ts",
+      "sha256": "2013ea8055d0e1a685e90479059ee07294dbd5f7f6c79104c88801952a831ca0"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceDecisionReceipt.ts",
+      "sha256": "01de00f446c0b2464c00a8bb3c4ee1bf4c811e2d10159163587bd2c8f035638d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerEdnArtifactIndex.ts",
+      "sha256": "04e1a172bb76302bad341f8e7b031d0251865e627ea28f71c15378f4c98c6aaf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3f4ce630af9d63556c2dc4efdc882fb8284fc31a56561e33883ec02f0709f4c1"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintRecord.ts",
+      "sha256": "e389d78b91f3f3e3cac2055fe412365e599086d3905314c807b4043fd3c89664"
+    },
+    {
+      "path": "sdk/ontology/objects/EdnArtifactIndex.ts",
+      "sha256": "2759ff403729f8e106a8b516e3c6522c4846a772d10b349a69f726487736d481"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecisionReceipt.ts",
+      "sha256": "7e264529c5355370011efd840cd3c4542547fda734a88bd2bb0e4a99ae47905d"
+    },
+    {
+      "path": "sdk/ontology/objects/IryoTaimaAdvocacyItonamiCapabilitiesItem.ts",
+      "sha256": "8d2929e6909f7456aa9f079324214764b9cbf06ddac447211f4d02c429afb87b"
+    },
+    {
+      "path": "sdk/ontology/objects/IryoTaimaAdvocacyItonamiRecord.ts",
+      "sha256": "fecaf8a1d0eba713b8fc1559ec4c7c88818a8276beb0dfb400471419a475f465"
+    },
+    {
+      "path": "sdk/ontology/objects/IryoTaimaAdvocacyYakuwariRecord.ts",
+      "sha256": "752774f2d205be68b206e795d9eba173a5363f410ab14722399a1d8ef4d3090b"
+    },
+    {
+      "path": "sdk/ontology/objects/IryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem.ts",
+      "sha256": "e8a3b5a6ffe097566d55800ce1940749a504f0cb40821f7f4d579092725a77dc"
+    },
+    {
+      "path": "sdk/ontology/objects/IryoTaimaAdvocacyYakuwariYakuwariRunnersItem.ts",
+      "sha256": "21eeb824efc0f0813f1c430d5a4f02e655ced178ff5bbf6c9baf08e48ca3c5f3"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaAppRecord.ts",
+      "sha256": "3cc0f013a1af759802e3e187831aef79dd1199ff3cf3086e25b1ad23fd18882c"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsCasesItem.ts",
+      "sha256": "7f8b6fa00feeab2d779314d70f35ee35f2d67eac2a34d62a7267e525d80a28e4"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsRecord.ts",
+      "sha256": "2f7dec573e5bb65e070b8efa549a0eb4acc73ec6d176525d72e205b02e093c35"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
