@@ -1,0 +1,127 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9499
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.membershiporggovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9499")
+  (:iri-base "https://itonami.cloud/ns/membership-org-governance#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :membership-org-governance/MemberEnrollmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :membership-org-governance/enrollmentId)
+    (:required [:membership-org-governance/enrollmentId :membership-org-governance/memberName :membership-org-governance/memberType :membership-org-governance/jurisdictionCode :membership-org-governance/enrollmentDate :membership-org-governance/isActive])
+    (:invariant "Every enrollment must pass jurisdiction validation before activation.")
+    (:meaning "governor"))
+
+  (class :membership-org-governance/TaxExemptAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :membership-org-governance/assessmentId)
+    (:required [:membership-org-governance/assessmentId :membership-org-governance/jurisdictionCode :membership-org-governance/exemptStatusDetermination :membership-org-governance/politicalRestrictionLevel :membership-org-governance/assessmentDate :membership-org-governance/complianceScore :membership-org-governance/enrollmentId])
+    (:invariant "Political-activity restrictions must be evaluated per jurisdiction before exempt status is granted.")
+    (:meaning "regulatory-assessor"))
+
+  (class :membership-org-governance/RiskScreeningResult
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :membership-org-governance/screeningId)
+    (:required [:membership-org-governance/screeningId :membership-org-governance/riskCategory :membership-org-governance/riskScore :membership-org-governance/screeningDate :membership-org-governance/requiresRemediation :membership-org-governance/reviewerId :membership-org-governance/assessmentId])
+    (:invariant "Screenings with riskScore above threshold require remediation before publication.")
+    (:meaning "risk-gate"))
+
+  (class :membership-org-governance/PublicPositionPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :membership-org-governance/publicationId)
+    (:required [:membership-org-governance/publicationId :membership-org-governance/positionTitle :membership-org-governance/positionContent :membership-org-governance/publicationDate :membership-org-governance/isApproved :membership-org-governance/visibilityScope :membership-org-governance/screeningId])
+    (:invariant "No position may be published without isApproved=true and a linked audit entry.")
+    (:meaning "governance-gate"))
+
+  (class :membership-org-governance/GovernanceAuditEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :membership-org-governance/auditEntryId)
+    (:required [:membership-org-governance/auditEntryId :membership-org-governance/actionType :membership-org-governance/actorId :membership-org-governance/timestamp :membership-org-governance/outcomeStatus :membership-org-governance/evidenceHash :membership-org-governance/publicationId :membership-org-governance/enrollmentId])
+    (:invariant "Audit entries are append-only; no modification after initial recording is permitted.")
+    (:meaning "ledger-integrity"))
+
+  (relation :membership-org-governance/memberEnrollmentHasAssessment
+    (:from :membership-org-governance/MemberEnrollmentRecord)
+    (:to :membership-org-governance/TaxExemptAssessment)
+    (:foreign-key :membership-org-governance/enrollmentId))
+
+  (relation :membership-org-governance/assessmentTriggersScreening
+    (:from :membership-org-governance/TaxExemptAssessment)
+    (:to :membership-org-governance/RiskScreeningResult)
+    (:foreign-key :membership-org-governance/assessmentId))
+
+  (relation :membership-org-governance/screeningInformsPublication
+    (:from :membership-org-governance/RiskScreeningResult)
+    (:to :membership-org-governance/PublicPositionPublication)
+    (:foreign-key :membership-org-governance/screeningId))
+
+  (relation :membership-org-governance/publicationAuditedBy
+    (:from :membership-org-governance/PublicPositionPublication)
+    (:to :membership-org-governance/GovernanceAuditEntry)
+    (:foreign-key :membership-org-governance/publicationId))
+
+  (relation :membership-org-governance/enrollmentAuditedBy
+    (:from :membership-org-governance/MemberEnrollmentRecord)
+    (:to :membership-org-governance/GovernanceAuditEntry)
+    (:foreign-key :membership-org-governance/enrollmentId))
+
+  (cross-relation :membership-org-governance/membershipOrgGovernanceToRepositoryAnchor
+    (:from :membership-org-governance/MemberEnrollmentRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :membership-org-governance/repositoryAnchorId))
+
+  (cross-relation :membership-org-governance/membershipOrgGovernanceToCanonicalParent
+    (:from :membership-org-governance/MemberEnrollmentRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :membership-org-governance/canonicalTargetId))
+
+  (action :membership-org-governance/submit-member-enrollment
+    (:target :membership-org-governance/MemberEnrollmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new member enrollment record and initiates the intake workflow."))
+
+  (action :membership-org-governance/conduct-tax-exempt-assessment
+    (:target :membership-org-governance/TaxExemptAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a per-jurisdiction tax-exempt status and political-activity restriction assessment."))
+
+  (action :membership-org-governance/perform-risk-screening
+    (:target :membership-org-governance/RiskScreeningResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes tax-exempt-status risk screening for a member or prospective member."))
+
+  (action :membership-org-governance/publish-public-position
+    (:target :membership-org-governance/PublicPositionPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a governance-approved public position statement."))
+
+  (action :membership-org-governance/record-governance-audit
+    (:target :membership-org-governance/GovernanceAuditEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit-ledger entry for a governance action."))
+
+)
