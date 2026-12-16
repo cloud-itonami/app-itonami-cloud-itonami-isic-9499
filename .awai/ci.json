@@ -1,0 +1,62 @@
+{
+  "schema": "awai-repo-ci.v1",
+  "image": "awai-ci-node24:20261216",
+  "jobs": [
+    {
+      "id": "app-test",
+      "steps": [
+        {
+          "id": "step-5",
+          "run": "pnpm run check",
+          "timeoutSec": 900
+        }
+      ],
+      "install": [
+        "pnpm install --frozen-lockfile"
+      ]
+    },
+    {
+      "id": "osdk-parity-parity",
+      "steps": [
+        {
+          "id": "repository-hygiene-gate",
+          "run": "pnpm run hygiene",
+          "timeoutSec": 900
+        },
+        {
+          "id": "edn---.osdk.mts-lossless-parity",
+          "run": "pnpm run osdk:parity",
+          "timeoutSec": 900
+        },
+        {
+          "id": "compile-ontology.mts-with-osdk-maker",
+          "run": "pnpm run osdk:compile",
+          "timeoutSec": 900
+        },
+        {
+          "id": "verify-deterministic-osdk-sdk-and-manifest",
+          "run": "pnpm run osdk:verify-sdk",
+          "timeoutSec": 900
+        },
+        {
+          "id": "strict-typescript-check",
+          "run": "pnpm run typecheck",
+          "timeoutSec": 900
+        },
+        {
+          "id": "validate-osdk-cli",
+          "run": "pnpm run osdk:cli validate",
+          "timeoutSec": 900
+        },
+        {
+          "id": "run-osdk-runtime-conformance-tests",
+          "run": "pnpm run osdk:test",
+          "timeoutSec": 900
+        }
+      ],
+      "install": [
+        "pnpm install --frozen-lockfile"
+      ]
+    }
+  ]
+}
