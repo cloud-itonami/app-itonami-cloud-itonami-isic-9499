@@ -1,42 +1,23 @@
 export {
-  createBlueprintRecord,
-  createIryoTaimaAdvocacyItonamiCapabilitiesItem,
-  createIryoTaimaAdvocacyItonamiRecord,
-  createIryoTaimaAdvocacyYakuwariRecord,
-  createIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem,
-  createIryoTaimaAdvocacyYakuwariYakuwariRunnersItem,
-  createKotobaAppRecord,
-  createPhysicsCasesItem,
-  createPhysicsRecord,
-  modifyBlueprintRecord,
-  modifyIryoTaimaAdvocacyItonamiCapabilitiesItem,
-  modifyIryoTaimaAdvocacyItonamiRecord,
-  modifyIryoTaimaAdvocacyYakuwariRecord,
-  modifyIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem,
-  modifyIryoTaimaAdvocacyYakuwariYakuwariRunnersItem,
-  modifyKotobaAppRecord,
-  modifyPhysicsCasesItem,
-  modifyPhysicsRecord,
-  recordGovernanceDecisionReceipt,
-  registerEdnArtifactIndex,
+  conductTaxExemptAssessment,
+  performRiskScreening,
+  publishPublicPosition,
+  recordGovernanceAudit,
+  submitMemberEnrollment,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
-export {} from './ontology/interfaces.js';
+export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  BlueprintRecord,
-  EdnArtifactIndex,
-  GovernanceDecisionReceipt,
-  IryoTaimaAdvocacyItonamiCapabilitiesItem,
-  IryoTaimaAdvocacyItonamiRecord,
-  IryoTaimaAdvocacyYakuwariRecord,
-  IryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem,
-  IryoTaimaAdvocacyYakuwariYakuwariRunnersItem,
-  KotobaAppRecord,
-  PhysicsCasesItem,
-  PhysicsRecord,
+  RepositoryAnchor,
+  GovernanceAuditEntry,
+  MemberEnrollmentRecord,
+  SekaiShushuDomain,
+  PublicPositionPublication,
+  RiskScreeningResult,
+  TaxExemptAssessment,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

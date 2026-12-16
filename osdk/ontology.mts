@@ -1,408 +1,521 @@
-// Auto-generated Palantir OSDK (@osdk/maker) ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9499
-// Source: EDN-to-Palantir-OSDK (.mts) converter (Kanji Item #655)
-// Dual-maintenance mode: .mts is canonical; original .edn retained until repo cutover
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
-  defineModifyObjectAction,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
-const string = { type: "string" } as const;
-const integer = { type: "integer" } as const;
-const double = { type: "double" } as const;
-const boolean = { type: "boolean" } as const;
+const str = () => ({ type: "string" as const });
+const int = () => ({ type: "integer" as const });
+const dbl = () => ({ type: "double" as const });
+const bool = () => ({ type: "boolean" as const });
+const ts = () => ({ type: "timestamp" as const });
 
-export const ednArtifactIndex = defineObject({
-  apiName: "EdnArtifactIndex",
-  displayName: "EDN Artifact Index",
-  pluralDisplayName: "EDN Artifact Indices",
-  primaryKeyPropertyApiName: "artifactId",
-  titlePropertyApiName: "relativePath",
+const oneOf = (values: readonly string[]) => ({
+  type: "oneOf" as const,
+  oneOf: values.map((value) => ({
+    label: value,
+    value: { type: "string" as const, string: value },
+  })),
+});
+
+const reqStr = () => ({ customParameterType: "string" as const, required: true });
+const reqInt = () => ({ customParameterType: "integer" as const, required: true });
+const reqDbl = () => ({ customParameterType: "double" as const, required: true });
+const reqBool = () => ({ customParameterType: "boolean" as const, required: true });
+const reqTs = () => ({ customParameterType: "timestamp" as const, required: true });
+const reqChoice = (values: readonly string[]) => ({
+  customParameterType: "string" as const,
+  required: true,
+  allowedValues: oneOf(values),
+});
+
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
+
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objMemberEnrollmentRecord = defineObject({
+  apiName: "MemberEnrollmentRecord",
+  displayName: "Member Enrollment Record",
+  pluralDisplayName: "Member Enrollment Records",
+  description: "Tracks individual or organizational membership applications and their lifecycle within the membership organization.",
+  primaryKeyPropertyApiName: "enrollmentId",
+  titlePropertyApiName: "enrollmentId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    artifactId: string,
-    repoId: string,
-    relativePath: string,
-    sourceSha256: string,
-    schemaKind: string,
-    dualMaintenanceMode: string,
+    enrollmentId: str(),
+    memberName: str(),
+    memberType: str(),
+    jurisdictionCode: str(),
+    enrollmentDate: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// Source: blueprint.edn (namespace: itonami.blueprint)
-export const objBlueprintRecord = defineObject({
-  apiName: "BlueprintRecord",
-  displayName: "Blueprint Record",
-  pluralDisplayName: "Blueprint Records",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
+export const objTaxExemptAssessment = defineObject({
+  apiName: "TaxExemptAssessment",
+  displayName: "Tax-Exempt Status Assessment",
+  pluralDisplayName: "Tax-Exempt Status Assessments",
+  description: "Per-jurisdiction regulatory assessment of tax-exempt status eligibility and political-activity restriction compliance.",
+  primaryKeyPropertyApiName: "assessmentId",
+  titlePropertyApiName: "assessmentId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    itonamiBlueprintId: string, // :itonami.blueprint/id
-    itonamiBlueprintName: string, // :itonami.blueprint/name
-    itonamiBlueprintIsicRev5: string, // :itonami.blueprint/isic-rev5
-    itonamiBlueprintDomain: string, // :itonami.blueprint/domain
-    itonamiBlueprintLicense: string, // :itonami.blueprint/license
-    itonamiBlueprintSocialImpact: string, // :itonami.blueprint/social-impact
-    itonamiBlueprintGovernor: string, // :itonami.blueprint/governor
-    itonamiBlueprintRequiredTechnologies: string, // :itonami.blueprint/required-technologies
-    itonamiBlueprintOptionalTechnologies: string, // :itonami.blueprint/optional-technologies
-    itonamiBlueprintStatus: string, // :itonami.blueprint/status
-    itonamiBlueprintRobotics: boolean, // :itonami.blueprint/robotics
-    itonamiBlueprintMaturity: string, // :itonami.blueprint/maturity
+    assessmentId: str(),
+    jurisdictionCode: str(),
+    exemptStatusDetermination: str(),
+    politicalRestrictionLevel: str(),
+    assessmentDate: ts(),
+    complianceScore: dbl(),
+    enrollmentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// Source: kotoba.app.edn (namespace: kotoba.app)
-export const objKotobaAppRecord = defineObject({
-  apiName: "KotobaAppRecord",
-  displayName: "KotobaApp Record",
-  pluralDisplayName: "KotobaApp Records",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
+export const objRiskScreeningResult = defineObject({
+  apiName: "RiskScreeningResult",
+  displayName: "Risk Screening Result",
+  pluralDisplayName: "Risk Screening Results",
+  description: "Tax-exempt-status risk screening outcome for a member or prospective member.",
+  primaryKeyPropertyApiName: "screeningId",
+  titlePropertyApiName: "screeningId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    kotobaAppId: string, // :kotoba.app/id
-    kotobaAppKind: string, // :kotoba.app/kind
-    kotobaAppBundleCid: string, // :kotoba.app/bundle-cid
-    kotobaAppEmbedUrl: string, // :kotoba.app/embed-url
-    published: string, // :published
+    screeningId: str(),
+    riskCategory: str(),
+    riskScore: dbl(),
+    screeningDate: ts(),
+    requiresRemediation: bool(),
+    reviewerId: str(),
+    assessmentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// Source: hermes/profiles/iryo-taima-advocacy/itonami.edn (namespace: itonami)
-export const objIryoTaimaAdvocacyItonamiRecord = defineObject({
-  apiName: "IryoTaimaAdvocacyItonamiRecord",
-  displayName: "IryoTaimaAdvocacyItonami Record",
-  pluralDisplayName: "IryoTaimaAdvocacyItonami Records",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
+export const objPublicPositionPublication = defineObject({
+  apiName: "PublicPositionPublication",
+  displayName: "Public Position Publication",
+  pluralDisplayName: "Public Position Publications",
+  description: "Published public positions and statements issued by the membership organization.",
+  primaryKeyPropertyApiName: "publicationId",
+  titlePropertyApiName: "publicationId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    itonamiSchema: string, // :itonami/schema
-    profileId: string, // :profile/id
-    profileDescription: string, // :profile/description
-    profileHermesCompatible: boolean, // :profile/hermes-compatible
-    agentKind: string, // :agent/kind
-    runtime: string, // :runtime
-    placement: string, // :placement
-    inference: string, // :inference
-    state: string, // :state
-    bundle: string, // :bundle
-    ids: string, // :ids
-    authority: string, // :authority
-    capabilities: string, // :capabilities
-    orgWorld: string, // :org/world
-    invocation: string, // :invocation
-    cron: boolean, // :cron?
+    publicationId: str(),
+    positionTitle: str(),
+    positionContent: str(),
+    publicationDate: ts(),
+    isApproved: bool(),
+    visibilityScope: str(),
+    screeningId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// Source: hermes/profiles/iryo-taima-advocacy/itonami.edn (namespace: :capabilities)
-export const objIryoTaimaAdvocacyItonamiCapabilitiesItem = defineObject({
-  apiName: "IryoTaimaAdvocacyItonamiCapabilitiesItem",
-  displayName: "IryoTaimaAdvocacyItonami :capabilities Item",
-  pluralDisplayName: "IryoTaimaAdvocacyItonami :capabilities Items",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
+export const objGovernanceAuditEntry = defineObject({
+  apiName: "GovernanceAuditEntry",
+  displayName: "Governance Audit Entry",
+  pluralDisplayName: "Governance Audit Entrys",
+  description: "Immutable audit-ledger entry recording governance actions and decisions.",
+  primaryKeyPropertyApiName: "auditEntryId",
+  titlePropertyApiName: "auditEntryId",
+  implementsInterfaces: interfaceMapping,
   properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    capability: string, // :capability
-    decision: string, // :decision
+    auditEntryId: str(),
+    actionType: str(),
+    actorId: str(),
+    timestamp: ts(),
+    outcomeStatus: str(),
+    evidenceHash: str(),
+    publicationId: str(),
+    enrollmentId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
 });
 
-// Source: hermes/profiles/iryo-taima-advocacy/yakuwari.edn (namespace: yakuwari)
-export const objIryoTaimaAdvocacyYakuwariRecord = defineObject({
-  apiName: "IryoTaimaAdvocacyYakuwariRecord",
-  displayName: "IryoTaimaAdvocacyYakuwari Record",
-  pluralDisplayName: "IryoTaimaAdvocacyYakuwari Records",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
-  properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    yakuwariId: string, // :yakuwari/id
-    yakuwariCapabilities: string, // :yakuwari/capabilities
-    yakuwariRunners: string, // :yakuwari/runners
+export const linkMemberEnrollmentHasAssessment = defineLink({
+  apiName: "memberEnrollmentHasAssessment",
+  one: {
+    object: objMemberEnrollmentRecord,
+    metadata: {
+      apiName: "assessments",
+      displayName: "assessments",
+      pluralDisplayName: "assessments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTaxExemptAssessment,
+    metadata: {
+      apiName: "enrollmentRecord",
+      displayName: "enrollmentRecord",
+      pluralDisplayName: "enrollmentRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "enrollmentId",
+});
+
+export const linkAssessmentTriggersScreening = defineLink({
+  apiName: "assessmentTriggersScreening",
+  one: {
+    object: objTaxExemptAssessment,
+    metadata: {
+      apiName: "screeningResults",
+      displayName: "screeningResults",
+      pluralDisplayName: "screeningResults",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRiskScreeningResult,
+    metadata: {
+      apiName: "assessment",
+      displayName: "assessment",
+      pluralDisplayName: "assessment",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "assessmentId",
+});
+
+export const linkScreeningInformsPublication = defineLink({
+  apiName: "screeningInformsPublication",
+  one: {
+    object: objRiskScreeningResult,
+    metadata: {
+      apiName: "publications",
+      displayName: "publications",
+      pluralDisplayName: "publications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPublicPositionPublication,
+    metadata: {
+      apiName: "screeningResult",
+      displayName: "screeningResult",
+      pluralDisplayName: "screeningResult",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "screeningId",
+});
+
+export const linkPublicationAuditedBy = defineLink({
+  apiName: "publicationAuditedBy",
+  one: {
+    object: objPublicPositionPublication,
+    metadata: {
+      apiName: "auditEntries",
+      displayName: "auditEntries",
+      pluralDisplayName: "auditEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGovernanceAuditEntry,
+    metadata: {
+      apiName: "publication",
+      displayName: "publication",
+      pluralDisplayName: "publication",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "publicationId",
+});
+
+export const linkEnrollmentAuditedBy = defineLink({
+  apiName: "enrollmentAuditedBy",
+  one: {
+    object: objMemberEnrollmentRecord,
+    metadata: {
+      apiName: "auditEntries",
+      displayName: "auditEntries",
+      pluralDisplayName: "auditEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGovernanceAuditEntry,
+    metadata: {
+      apiName: "enrollmentRecord",
+      displayName: "enrollmentRecord",
+      pluralDisplayName: "enrollmentRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "enrollmentId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "membershipOrgGovernanceToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "membershipOrgGovernanceGovernedRecords",
+      displayName: "membershipOrgGovernanceGovernedRecords",
+      pluralDisplayName: "membershipOrgGovernanceGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberEnrollmentRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "membershipOrgGovernanceToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "membershipOrgGovernanceDomainItems",
+      displayName: "membershipOrgGovernanceDomainItems",
+      pluralDisplayName: "membershipOrgGovernanceDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberEnrollmentRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionSubmitMemberEnrollment = defineCreateObjectAction({
+  objectType: objMemberEnrollmentRecord,
+  apiName: "submit-member-enrollment",
+  displayName: "Submit Member Enrollment",
+  description: "Creates a new member enrollment record and initiates the intake workflow.",
+  status: "active",
+  parameterConfiguration: {
+    enrollmentId: reqStr(),
+    memberName: reqStr(),
+    memberType: reqStr(),
+    jurisdictionCode: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-// Source: hermes/profiles/iryo-taima-advocacy/yakuwari.edn (namespace: :yakuwari/capabilities)
-export const objIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem = defineObject({
-  apiName: "IryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem",
-  displayName: "IryoTaimaAdvocacyYakuwari :yakuwari/capabilities Item",
-  pluralDisplayName: "IryoTaimaAdvocacyYakuwari :yakuwari/capabilities Items",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
-  properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    capability: string, // :capability
-    decision: string, // :decision
-    note: string, // :note
+export const actionConductTaxExemptAssessment = defineCreateObjectAction({
+  objectType: objTaxExemptAssessment,
+  apiName: "conduct-tax-exempt-assessment",
+  displayName: "Conduct Tax-Exempt Assessment",
+  description: "Initiates a per-jurisdiction tax-exempt status and political-activity restriction assessment.",
+  status: "active",
+  parameterConfiguration: {
+    assessmentId: reqStr(),
+    jurisdictionCode: reqStr(),
+    exemptStatusDetermination: reqStr(),
+    politicalRestrictionLevel: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-// Source: hermes/profiles/iryo-taima-advocacy/yakuwari.edn (namespace: :yakuwari/runners)
-export const objIryoTaimaAdvocacyYakuwariYakuwariRunnersItem = defineObject({
-  apiName: "IryoTaimaAdvocacyYakuwariYakuwariRunnersItem",
-  displayName: "IryoTaimaAdvocacyYakuwari :yakuwari/runners Item",
-  pluralDisplayName: "IryoTaimaAdvocacyYakuwari :yakuwari/runners Items",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
-  properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    runner: string, // :runner
-    weight: integer, // :weight
+export const actionPerformRiskScreening = defineCreateObjectAction({
+  objectType: objRiskScreeningResult,
+  apiName: "perform-risk-screening",
+  displayName: "Perform Risk Screening",
+  description: "Executes tax-exempt-status risk screening for a member or prospective member.",
+  status: "active",
+  parameterConfiguration: {
+    screeningId: reqStr(),
+    riskCategory: reqStr(),
+    riskScore: reqDbl(),
+    screeningDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-// Source: physics.edn (namespace: physics)
-export const objPhysicsRecord = defineObject({
-  apiName: "PhysicsRecord",
-  displayName: "Physics Record",
-  pluralDisplayName: "Physics Records",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
-  properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    physicsSchema: string, // :physics/schema
-    repo: string, // :repo
-    cases: string, // :cases
+export const actionPublishPublicPosition = defineCreateObjectAction({
+  objectType: objPublicPositionPublication,
+  apiName: "publish-public-position",
+  displayName: "Publish Public Position",
+  description: "Publishes a governance-approved public position statement.",
+  status: "active",
+  parameterConfiguration: {
+    publicationId: reqStr(),
+    positionTitle: reqStr(),
+    positionContent: reqStr(),
+    publicationDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
 });
 
-// Source: physics.edn (namespace: :cases)
-export const objPhysicsCasesItem = defineObject({
-  apiName: "PhysicsCasesItem",
-  displayName: "Physics :cases Item",
-  pluralDisplayName: "Physics :cases Items",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "title",
-  properties: {
-    recordId: string, // :osdk/record-id
-    artifactId: string, // :osdk/artifact-id
-    title: string, // :osdk/title
-    id: string, // :id
-    kind: string, // :kind
-    procedure: string, // :procedure
-    params: string, // :params
-    sweep: string, // :sweep
-    quantity: string, // :quantity
-    limit: string, // :limit
-    boundary: string, // :boundary
+export const actionRecordGovernanceAudit = defineCreateObjectAction({
+  objectType: objGovernanceAuditEntry,
+  apiName: "record-governance-audit",
+  displayName: "Record Governance Audit",
+  description: "Appends an immutable audit-ledger entry for a governance action.",
+  status: "active",
+  parameterConfiguration: {
+    auditEntryId: reqStr(),
+    actionType: reqStr(),
+    actorId: reqStr(),
+    timestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
   },
-});
-
-// ── Directed Links (9) ─────────────────────────────────
-export const link1 = defineLink({
-  apiName: "artifact-to-blueprint-record-1",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsBlueprintRecord" } },
-  toMany: { object: objBlueprintRecord, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link2 = defineLink({
-  apiName: "artifact-to-kotoba-app-record-2",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsKotobaAppRecord" } },
-  toMany: { object: objKotobaAppRecord, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link3 = defineLink({
-  apiName: "artifact-to-iryo-taima-advocacy-itonami-record-3",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsIryoTaimaAdvocacyItonamiRecord" } },
-  toMany: { object: objIryoTaimaAdvocacyItonamiRecord, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link4 = defineLink({
-  apiName: "artifact-to-iryo-taima-advocacy-itonami-capabilities-item-4",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsIryoTaimaAdvocacyItonamiCapabilitiesItem" } },
-  toMany: { object: objIryoTaimaAdvocacyItonamiCapabilitiesItem, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link5 = defineLink({
-  apiName: "artifact-to-iryo-taima-advocacy-yakuwari-record-5",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsIryoTaimaAdvocacyYakuwariRecord" } },
-  toMany: { object: objIryoTaimaAdvocacyYakuwariRecord, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link6 = defineLink({
-  apiName: "artifact-to-iryo-taima-advocacy-yakuwari-yakuwari-capabilities-item-6",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem" } },
-  toMany: { object: objIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link7 = defineLink({
-  apiName: "artifact-to-iryo-taima-advocacy-yakuwari-yakuwari-runners-item-7",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsIryoTaimaAdvocacyYakuwariYakuwariRunnersItem" } },
-  toMany: { object: objIryoTaimaAdvocacyYakuwariYakuwariRunnersItem, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link8 = defineLink({
-  apiName: "artifact-to-physics-record-8",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsPhysicsRecord" } },
-  toMany: { object: objPhysicsRecord, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-export const link9 = defineLink({
-  apiName: "artifact-to-physics-cases-item-9",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsPhysicsCasesItem" } },
-  toMany: { object: objPhysicsCasesItem, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-
-// ── Typed OSDK Actions ─────────────────────────────────────────────
-export const registerEdnArtifactIndex = defineCreateObjectAction({
-  objectType: ednArtifactIndex,
-  apiName: "register-edn-artifact-index",
-  displayName: "Register EDN Artifact Index",
-  primaryKeyOption: "userInput",
-});
-export const createBlueprintRecord = defineCreateObjectAction({
-  objectType: objBlueprintRecord,
-  apiName: "create-blueprint-record",
-  displayName: "Create Blueprint Record",
-  primaryKeyOption: "userInput",
-});
-export const modifyBlueprintRecord = defineModifyObjectAction({
-  objectType: objBlueprintRecord,
-  apiName: "modify-blueprint-record",
-  displayName: "Modify Blueprint Record",
-});
-export const createKotobaAppRecord = defineCreateObjectAction({
-  objectType: objKotobaAppRecord,
-  apiName: "create-kotoba-app-record",
-  displayName: "Create KotobaApp Record",
-  primaryKeyOption: "userInput",
-});
-export const modifyKotobaAppRecord = defineModifyObjectAction({
-  objectType: objKotobaAppRecord,
-  apiName: "modify-kotoba-app-record",
-  displayName: "Modify KotobaApp Record",
-});
-export const createIryoTaimaAdvocacyItonamiRecord = defineCreateObjectAction({
-  objectType: objIryoTaimaAdvocacyItonamiRecord,
-  apiName: "create-iryo-taima-advocacy-itonami-record",
-  displayName: "Create IryoTaimaAdvocacyItonami Record",
-  primaryKeyOption: "userInput",
-});
-export const modifyIryoTaimaAdvocacyItonamiRecord = defineModifyObjectAction({
-  objectType: objIryoTaimaAdvocacyItonamiRecord,
-  apiName: "modify-iryo-taima-advocacy-itonami-record",
-  displayName: "Modify IryoTaimaAdvocacyItonami Record",
-});
-export const createIryoTaimaAdvocacyItonamiCapabilitiesItem = defineCreateObjectAction({
-  objectType: objIryoTaimaAdvocacyItonamiCapabilitiesItem,
-  apiName: "create-iryo-taima-advocacy-itonami-capabilities-item",
-  displayName: "Create IryoTaimaAdvocacyItonami :capabilities Item",
-  primaryKeyOption: "userInput",
-});
-export const modifyIryoTaimaAdvocacyItonamiCapabilitiesItem = defineModifyObjectAction({
-  objectType: objIryoTaimaAdvocacyItonamiCapabilitiesItem,
-  apiName: "modify-iryo-taima-advocacy-itonami-capabilities-item",
-  displayName: "Modify IryoTaimaAdvocacyItonami :capabilities Item",
-});
-export const createIryoTaimaAdvocacyYakuwariRecord = defineCreateObjectAction({
-  objectType: objIryoTaimaAdvocacyYakuwariRecord,
-  apiName: "create-iryo-taima-advocacy-yakuwari-record",
-  displayName: "Create IryoTaimaAdvocacyYakuwari Record",
-  primaryKeyOption: "userInput",
-});
-export const modifyIryoTaimaAdvocacyYakuwariRecord = defineModifyObjectAction({
-  objectType: objIryoTaimaAdvocacyYakuwariRecord,
-  apiName: "modify-iryo-taima-advocacy-yakuwari-record",
-  displayName: "Modify IryoTaimaAdvocacyYakuwari Record",
-});
-export const createIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem = defineCreateObjectAction({
-  objectType: objIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem,
-  apiName: "create-iryo-taima-advocacy-yakuwari-yakuwari-capabilities-item",
-  displayName: "Create IryoTaimaAdvocacyYakuwari :yakuwari/capabilities Item",
-  primaryKeyOption: "userInput",
-});
-export const modifyIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem = defineModifyObjectAction({
-  objectType: objIryoTaimaAdvocacyYakuwariYakuwariCapabilitiesItem,
-  apiName: "modify-iryo-taima-advocacy-yakuwari-yakuwari-capabilities-item",
-  displayName: "Modify IryoTaimaAdvocacyYakuwari :yakuwari/capabilities Item",
-});
-export const createIryoTaimaAdvocacyYakuwariYakuwariRunnersItem = defineCreateObjectAction({
-  objectType: objIryoTaimaAdvocacyYakuwariYakuwariRunnersItem,
-  apiName: "create-iryo-taima-advocacy-yakuwari-yakuwari-runners-item",
-  displayName: "Create IryoTaimaAdvocacyYakuwari :yakuwari/runners Item",
-  primaryKeyOption: "userInput",
-});
-export const modifyIryoTaimaAdvocacyYakuwariYakuwariRunnersItem = defineModifyObjectAction({
-  objectType: objIryoTaimaAdvocacyYakuwariYakuwariRunnersItem,
-  apiName: "modify-iryo-taima-advocacy-yakuwari-yakuwari-runners-item",
-  displayName: "Modify IryoTaimaAdvocacyYakuwari :yakuwari/runners Item",
-});
-export const createPhysicsRecord = defineCreateObjectAction({
-  objectType: objPhysicsRecord,
-  apiName: "create-physics-record",
-  displayName: "Create Physics Record",
-  primaryKeyOption: "userInput",
-});
-export const modifyPhysicsRecord = defineModifyObjectAction({
-  objectType: objPhysicsRecord,
-  apiName: "modify-physics-record",
-  displayName: "Modify Physics Record",
-});
-export const createPhysicsCasesItem = defineCreateObjectAction({
-  objectType: objPhysicsCasesItem,
-  apiName: "create-physics-cases-item",
-  displayName: "Create Physics :cases Item",
-  primaryKeyOption: "userInput",
-});
-export const modifyPhysicsCasesItem = defineModifyObjectAction({
-  objectType: objPhysicsCasesItem,
-  apiName: "modify-physics-cases-item",
-  displayName: "Modify Physics :cases Item",
-});
-
-// ── Governance & Policy Decision Ledger (ADR-2608130100 / ADR-0093) ───
-export const objGovernanceDecisionReceipt = defineObject({
-  apiName: "GovernanceDecisionReceipt",
-  displayName: "Governance Decision Receipt",
-  pluralDisplayName: "Governance Decision Receipts",
-  primaryKeyPropertyApiName: "receiptId",
-  titlePropertyApiName: "decision",
-  properties: {
-    receiptId: string,
-    artifactId: string,
-    profileId: string,
-    actorKind: string,
-    capability: string,
-    decision: string,
-    egressPermitted: boolean,
-    credentialCardRef: string,
-    policyRef: string,
-    recordedAt: string,
-  },
-});
-
-export const link10 = defineLink({
-  apiName: "artifact-to-governance-decision-receipt-10",
-  one: { object: ednArtifactIndex, metadata: { apiName: "itemsGovernanceDecisionReceipt" } },
-  toMany: { object: objGovernanceDecisionReceipt, metadata: { apiName: "sourceArtifact" } },
-  manyForeignKeyProperty: "artifactId",
-});
-
-export const recordGovernanceDecisionReceipt = defineCreateObjectAction({
-  objectType: objGovernanceDecisionReceipt,
-  apiName: "record-governance-decision-receipt",
-  displayName: "Record Governance Decision Receipt",
-  primaryKeyOption: "userInput",
 });
